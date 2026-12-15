@@ -213,7 +213,7 @@ export function StickerBomb() {
     const host = rootRef.current?.closest<HTMLElement>("[data-nb]");
     if (!INTRO_ENABLED || host?.getAttribute("data-intro") !== "on") return;
     hostRef.current = host;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- decisão vem do DOM marcado antes da hidratação
+    // A decisão vem do DOM marcado antes da hidratação.
     setDeck(deal(matchMedia("(orientation: portrait)").matches));
     setPhase("play");
   }, []);
