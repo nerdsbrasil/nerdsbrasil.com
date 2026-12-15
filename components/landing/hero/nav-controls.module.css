@@ -1,0 +1,32 @@
+/* Duas teclas lado a lado: proporção 2:1, um pouco mais altas que as keycaps antigas (38px). */
+.root {
+  position: relative;
+  width: clamp(92px, 6.2vw, 120px);
+  aspect-ratio: 2 / 1;
+}
+
+/* Alvos de teclado e leitor de tela. O ponteiro atravessa até o canvas. */
+.hit {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: 46%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.hit[data-key="sound"] {
+  left: 2%;
+}
+
+.hit[data-key="theme"] {
+  right: 2%;
+}
+
+.hit:focus-visible {
+  outline: 2px solid var(--nb-focus);
+  outline-offset: 2px;
+}

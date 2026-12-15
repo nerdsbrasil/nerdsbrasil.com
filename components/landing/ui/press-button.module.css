@@ -1,0 +1,93 @@
+.button {
+  --depth: var(--nb-press-depth-md);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin-bottom: var(--depth);
+  border: 0;
+  border-radius: 999px;
+  background: var(--nb-lime);
+  color: var(--nb-lime-ink);
+  font-family: var(--nb-font-ui);
+  font-weight: 650;
+  letter-spacing: var(--nb-ui-tracking);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 var(--depth) 0 var(--nb-lime-deep),
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(0 0 0 / 0.06);
+  transform: translateY(0);
+  transition:
+    transform var(--nb-dur-fast) var(--nb-ease-press),
+    box-shadow var(--nb-dur-fast) var(--nb-ease-press),
+    filter 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.md {
+  --depth: var(--nb-press-depth-md);
+
+  height: clamp(46px, 2.9vw, 58px);
+  padding: 0 clamp(22px, 1.45vw, 28px);
+  font-size: clamp(16px, 1.04vw, 20px);
+}
+
+.sm {
+  --depth: var(--nb-press-depth-sm);
+
+  height: clamp(40px, 2.5vw, 48px);
+  padding: 0 clamp(18px, 1.15vw, 22px);
+  font-size: clamp(15px, 0.94vw, 18px);
+}
+
+.button:hover {
+  filter: brightness(1.03) saturate(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 calc(var(--depth) + 1px) 0 var(--nb-lime-deep),
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(0 0 0 / 0.06);
+}
+
+.button:active {
+  transform: translateY(var(--depth));
+  box-shadow:
+    0 0 0 var(--nb-lime-deep),
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 2px 3px rgb(0 0 0 / 0.08);
+  transition-duration: var(--nb-dur-instant);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--nb-focus);
+  outline-offset: 4px;
+}
+
+.icon {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.button:hover .icon {
+  transform: translate(1px, -1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
