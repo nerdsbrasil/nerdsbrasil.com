@@ -1,0 +1,64 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nb-z-cursor);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A ponta da seta fica no (0, 0) do SVG, então o translate põe a ponta no ponteiro. */
+.arrow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  transform-origin: 2px 2px;
+  overflow: visible;
+}
+
+.arrow path {
+  fill: var(--nb-accent-stroke);
+  stroke: var(--nb-paper);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(1.5px 2px 0 var(--nb-ink));
+}
+
+.tagAnchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Etiqueta pendurada pela quina de cima: o balanço gira em volta desse ponto. */
+.tag {
+  position: absolute;
+  top: 22px;
+  left: 16px;
+  display: block;
+  padding: 5px 10px 6px;
+  border: 1.5px solid var(--nb-ink);
+  border-radius: 999px;
+  background: var(--nb-lime);
+  box-shadow: 2px 2px 0 var(--nb-ink);
+  color: var(--nb-lime-ink);
+  font-family: var(--nb-font-ui);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: var(--nb-ui-tracking);
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+
+/* Perto da borda direita a etiqueta pendura para a esquerda, pela outra quina. */
+.tag[data-flip] {
+  left: auto;
+  right: -6px;
+  transform-origin: 100% 0;
+}
+
+[data-theme="dark"] .tag {
+  border-color: var(--nb-lime-ink);
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 0.6);
+}

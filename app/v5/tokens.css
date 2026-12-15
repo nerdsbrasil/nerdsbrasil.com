@@ -1,0 +1,107 @@
+/* Nerds Brasil — design tokens do universo landing (/v5).
+   Escopo: elemento com [data-nb]. Tema por [data-theme="light" | "dark"]. */
+
+[data-nb] {
+  /* Tipografia */
+  --nb-font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --nb-font-ui: var(--font-intern), "Intern", ui-sans-serif, system-ui, sans-serif;
+  --nb-display-wght: 720;
+  --nb-display-opsz: 72;
+  --nb-display-tracking: -0.022em;
+  --nb-ui-tracking: -0.011em;
+
+  /* Cores fixas da marca */
+  --nb-lime: #c7ff3a;
+  --nb-lime-deep: #8fbf17;
+  --nb-lime-ink: #121212;
+  --nb-cobalt: #0b4ed5;
+  --nb-red: #e94425;
+  --nb-yellow: #f4c52c;
+
+  /* Motion */
+  --nb-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --nb-ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --nb-ease-snap: cubic-bezier(0.5, 0, 0.1, 1);
+  --nb-dur-instant: 40ms;
+  --nb-dur-fast: 120ms;
+  --nb-dur-base: 240ms;
+  --nb-dur-slow: 600ms;
+
+  /* Profundidade dos botões físicos */
+  --nb-press-depth-sm: 4px;
+  --nb-press-depth-md: 5px;
+
+  /* Camadas */
+  --nb-z-collage: 10;
+  --nb-z-content: 20;
+  --nb-z-nav: 30;
+  --nb-z-grain: 40;
+  --nb-z-cursor: 110; /* acima da abertura: a seta é o cursor da página toda */
+  --nb-z-overlay: 100;
+
+  /* Layout */
+  --nb-pad-x: clamp(20px, 5vw, 96px);
+}
+
+[data-nb][data-theme="light"] {
+  color-scheme: light;
+
+  --nb-paper: #f8f0e3;
+  --nb-ink: #121212;
+  --nb-ink-soft: #2a2724;
+  --nb-ink-muted: #5c564e;
+  --nb-accent-stroke: var(--nb-cobalt);
+  --nb-focus: var(--nb-cobalt);
+
+  --nb-grain-blend: multiply;
+  --nb-grain-opacity: 0.38;
+
+  --nb-photo-filter: none;
+  --nb-mountain-filter: sepia(0.3) contrast(0.96);
+  /* normal: o planeta fica atrás e não pode vazar pela montanha */
+  --nb-mountain-blend: normal;
+
+  /* Planeta em dither 1-bit: sombra, luz e contorno */
+  --nb-planet-lo: var(--nb-ink);
+  --nb-planet-hi: #fbf6ea;
+  --nb-planet-ring: var(--nb-ink);
+}
+
+[data-nb][data-theme="dark"] {
+  color-scheme: dark;
+
+  --nb-paper: #15130f;
+  --nb-ink: #f2eadc;
+  --nb-ink-soft: #d6cdbf;
+  --nb-ink-muted: #9a9184;
+  --nb-lime-deep: #6f9410;
+  --nb-accent-stroke: #5b86ff;
+  --nb-focus: #5b86ff;
+
+  --nb-grain-blend: soft-light;
+  --nb-grain-opacity: 0.5;
+
+  /* Recortes em duotone grafite/creme (filtro SVG em hero.tsx). A sombra é a cor do
+     papel escuro, então o preto da foto some no fundo. */
+  --nb-photo-filter: url("#nb-duotone-night");
+  --nb-mountain-filter: url("#nb-duotone-night") brightness(0.86);
+  --nb-mountain-blend: normal;
+
+  --nb-planet-lo: #1f1c18;
+  --nb-planet-hi: #e6dcc8;
+  --nb-planet-ring: #e6dcc8;
+}
+
+/* Troca de tema: círculo de revelação via View Transitions (ver theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Cursor com mola (Etapa 5): a seta azul substitui o nativo na página toda, menos em campos de
+   texto, e só depois que o componente confirmou ponteiro fino. Sem JavaScript, o nativo fica. */
+[data-nb][data-cursor-live],
+[data-nb][data-cursor-live] *:not(input, textarea, select, [contenteditable], [contenteditable] *) {
+  cursor: none !important;
+}

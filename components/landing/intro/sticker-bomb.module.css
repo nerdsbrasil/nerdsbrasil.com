@@ -1,0 +1,123 @@
+/* Abertura "Xerox Sticker Bomb" (Etapa 4). Oculta por padrão; o script de boot do layout
+   marca [data-nb] com data-intro="on" antes do primeiro paint quando ela deve rodar. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nb-z-overlay);
+  display: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+:global([data-intro="on"]) .root {
+  display: block;
+}
+
+/* Papel do tema por cima da hero até o corte de revelação. */
+.cover {
+  position: absolute;
+  inset: 0;
+  background: var(--nb-paper);
+}
+
+.sticker {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--s) * 1vmin);
+  height: auto;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Stickers que ficam na hero depois da abertura, onde apareceram. A camada rola com a página e
+   deixa o clique passar; só o sticker pega o ponteiro (arrastar). Fica abaixo da nav e do grão. */
+.rest {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.keptSlot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--s) * 1vmin);
+  transform: translate(-50%, -50%);
+}
+
+.keptBody {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
+
+.keptBody:active {
+  cursor: grabbing;
+}
+
+.keptImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Wordmark oficial (sticker com recorte próprio): domina o centro no pico. */
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vw, 1400px);
+  height: auto;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (orientation: portrait) {
+  .wordmark {
+    width: 96vw;
+  }
+}
+
+/* Lâmpada da copiadora: flash cheio e a barra de luz que varre a tela. */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fffdf4;
+  opacity: 0;
+}
+
+/* No escuro o clarão cheio ofusca; a lâmpada fica mais contida. */
+:global([data-theme="dark"]) .flash {
+  background: rgb(242 234 220 / 0.6);
+}
+
+.scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26vw;
+  background: linear-gradient(
+    90deg,
+    rgb(255 253 240 / 0) 0%,
+    rgb(255 253 240 / 0.9) 42%,
+    #ffffff 50%,
+    rgb(255 253 240 / 0.9) 58%,
+    rgb(255 253 240 / 0) 100%
+  );
+  opacity: 0;
+  will-change: transform;
+}
